@@ -74,7 +74,12 @@ export default function Home() {
             </Heading>
           </RevealFx>
           <RevealFx translateY="8" delay={0.2} fillWidth horizontal="start" paddingBottom="32">
-            <Text className={homeHeroStyles.heroSubline} wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
+            <Text
+              className={homeHeroStyles.heroSubline}
+              wrap="balance"
+              onBackground="neutral-weak"
+              variant="heading-default-xl"
+            >
               {home.subline}
             </Text>
           </RevealFx>

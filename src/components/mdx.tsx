@@ -57,7 +57,11 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
 
 import { OptimizedImage } from "@/components/OptimizedImage";
 
-function createImage({ alt, src, ...props }: Omit<React.ComponentProps<typeof OptimizedImage>, "alt"> & { alt?: string }) {
+function createImage({
+  alt,
+  src,
+  ...props
+}: Omit<React.ComponentProps<typeof OptimizedImage>, "alt"> & { alt?: string }) {
   if (!src) {
     console.error("Media requires a valid 'src' property.");
     return null;
@@ -152,7 +156,6 @@ function createCodeBlock(props: React.ComponentPropsWithoutRef<"pre">) {
   return <pre {...props} />;
 }
 
-
 function createList(as: "ul" | "ol") {
   return function CustomList({ children }: { children: ReactNode }) {
     return <List as={as}>{children}</List>;
@@ -210,5 +213,11 @@ const components = {
 };
 
 export function CustomMDX(props: MDXRemoteProps) {
-  return <MDXRemote options={{ blockJS: false }} {...props} components={{ ...components, ...(props.components || {}) }} />;
+  return (
+    <MDXRemote
+      options={{ blockJS: false }}
+      {...props}
+      components={{ ...components, ...(props.components || {}) }}
+    />
+  );
 }

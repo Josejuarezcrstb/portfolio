@@ -31,14 +31,17 @@ export async function generateMetadata({
   params: Promise<{ slug: string | string[] }>;
 }): Promise<Metadata> {
   const resolvedParams = await params;
-  const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
+  const slugPath = Array.isArray(resolvedParams.slug)
+    ? resolvedParams.slug.join("/")
+    : resolvedParams.slug || "";
 
   const posts = getPosts(["src", "app", "work", "projects"]);
   const post = posts.find((post) => post.slug === slugPath);
 
   if (!post) return {};
 
-  const imagePath = post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
+  const imagePath =
+    post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
 
   const metadata = {
     title: post.metadata.title,
@@ -77,7 +80,9 @@ export default async function Project({
   params: Promise<{ slug: string | string[] }>;
 }) {
   const resolvedParams = await params;
-  const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
+  const slugPath = Array.isArray(resolvedParams.slug)
+    ? resolvedParams.slug.join("/")
+    : resolvedParams.slug || "";
 
   const post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
 
