@@ -1,3 +1,4 @@
+import type { LinkProps } from "next/link";
 import {
   Heading,
   Text,
@@ -90,6 +91,7 @@ export default function Home() {
                   id="primary-cta"
                   data-border="rounded"
                   href={home.primaryCTA.href}
+                  {...({ prefetch: false } satisfies Pick<LinkProps<"/cv.pdf">, "prefetch">)}
                   variant="primary"
                   size="m"
                   weight="strong"
