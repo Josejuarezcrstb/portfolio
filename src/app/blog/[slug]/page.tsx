@@ -55,27 +55,6 @@ export async function generateMetadata({
     baseURL: baseURL,
     image: imagePath,
     path: `${blog.path}/${post.slug}`,
-    twitter: {
-      card: "summary_large_image",
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      images: [imagePath],
-    },
-    openGraph: {
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      url: `${baseURL}${blog.path}/${post.slug}`,
-      type: "article",
-      images: [
-        {
-          url: `${baseURL}${imagePath}`,
-          width: 1200,
-          height: 630,
-          alt: `${post.metadata.title} preview`,
-        },
-      ],
-      siteName: blog.title,
-    },
   };
   return Meta.generate(metadata);
 }

@@ -12,7 +12,7 @@ import {
   Row,
   Line,
 } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
+import { baseURL, about, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
@@ -49,27 +49,6 @@ export async function generateMetadata({
     baseURL: baseURL,
     image: imagePath,
     path: `/work/projects/${post.slug}`,
-    twitter: {
-      card: "summary_large_image",
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      images: [imagePath],
-    },
-    openGraph: {
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      url: `${baseURL}/work/projects/${post.slug}`,
-      type: "article",
-      images: [
-        {
-          url: `${baseURL}${imagePath}`,
-          width: 1200,
-          height: 630,
-          alt: `${post.metadata.title} preview`,
-        },
-      ],
-      siteName: work.title,
-    },
   };
   return Meta.generate(metadata);
 }

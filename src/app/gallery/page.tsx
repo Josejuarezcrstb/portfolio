@@ -12,27 +12,6 @@ export async function generateMetadata() {
     baseURL: baseURL,
     image: imageUrl,
     path: gallery.path,
-    twitter: {
-      card: "summary_large_image",
-      title: gallery.title,
-      description: gallery.description,
-      images: [imageUrl],
-    },
-    openGraph: {
-      title: gallery.title,
-      description: gallery.description,
-      url: `${baseURL}${gallery.path}`,
-      type: "website",
-      images: [
-        {
-          url: `${baseURL}${imageUrl}`,
-          width: 1200,
-          height: 630,
-          alt: `${gallery.title} preview`,
-        },
-      ],
-      siteName: gallery.title,
-    },
   };
   return Meta.generate(metadata);
 }
