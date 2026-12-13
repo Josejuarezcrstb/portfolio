@@ -9,7 +9,6 @@ import {
   InlineCode,
   CodeBlock,
   TextProps,
-  MediaProps,
   Accordion,
   AccordionGroup,
   Table,
@@ -58,7 +57,7 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
 
 import { OptimizedImage } from "@/components/OptimizedImage";
 
-function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
+function createImage({ alt, src, ...props }: Omit<React.ComponentProps<typeof OptimizedImage>, "alt"> & { alt?: string }) {
   if (!src) {
     console.error("Media requires a valid 'src' property.");
     return null;
@@ -73,7 +72,7 @@ function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
       sizes="(max-width: 960px) 100vw, 960px"
       loading="lazy"
       priority={false}
-      {...(props as any)}
+      {...props}
     />
   );
 }
@@ -155,7 +154,9 @@ function createCodeBlock(props: React.ComponentPropsWithoutRef<"pre">) {
 
 
 function createList(as: "ul" | "ol") {
-  return ({ children }: { children: ReactNode }) => <List as={as}>{children}</List>;
+  return function CustomList({ children }: { children: ReactNode }) {
+    return <List as={as}>{children}</List>;
+  };
 }
 
 function createListItem({ children }: { children: ReactNode }) {
@@ -174,7 +175,7 @@ function createHR() {
   );
 }
 
-const components: Record<string, React.ComponentType<any>> = {
+const components = {
   p: createParagraph,
   h1: createHeading("h1"),
   h2: createHeading("h2"),
@@ -208,10 +209,6 @@ const components: Record<string, React.ComponentType<any>> = {
   SmartLink,
 };
 
-type CustomMDXProps = MDXRemoteProps & {
-  components?: typeof components;
-};
-
-export function CustomMDX(props: CustomMDXProps) {
+export function CustomMDX(props: MDXRemoteProps) {
   return <MDXRemote options={{ blockJS: false }} {...props} components={{ ...components, ...(props.components || {}) }} />;
 }

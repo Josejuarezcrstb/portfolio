@@ -13,7 +13,7 @@ type MdxDiskEntry = {
 
 type MdxDiskCache = Record<string, MdxDiskEntry>;
 
-let inMemoryCache = new Map<string, MdxPost[]>();
+const inMemoryCache = new Map<string, MdxPost[]>();
 
 function loadDiskCache(): MdxDiskCache {
   try {

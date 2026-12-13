@@ -52,7 +52,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Jose Juarez a data professional with over 4 years of experience in data analytics, data quality, and operations management. Transitioning into Data Engineering with hands-on expertise in Python-driven ETL processes, SQL, and Cloud environments (Azure SQL). Proven ability to bridge the gap between operational workflows and scalable architectures by assembling, cleansing, and validating complex datasets. Bilingual (Native Spanish, Professional English) and highly capable of structuring relational databases to ensure high data quality and empower strategic business decisions.
+      I&apos;m Jose Juarez a data professional with over 4 years of experience in data analytics, data quality, and operations management. Transitioning into Data Engineering with hands-on expertise in Python-driven ETL processes, SQL, and Cloud environments (Azure SQL). Proven ability to bridge the gap between operational workflows and scalable architectures by assembling, cleansing, and validating complex datasets. Bilingual (Native Spanish, Professional English) and highly capable of structuring relational databases to ensure high data quality and empower strategic business decisions.
     </>
   ),
   primaryCTA: {

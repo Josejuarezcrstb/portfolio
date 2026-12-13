@@ -47,7 +47,7 @@ export async function generateMetadata({
 
   const imagePath = post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
 
-  return Meta.generate({
+  const metadata = {
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
@@ -74,7 +74,8 @@ export async function generateMetadata({
       ],
       siteName: blog.title,
     },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default async function Blog({ params }: { params: Promise<{ slug: string | string[] }> }) {

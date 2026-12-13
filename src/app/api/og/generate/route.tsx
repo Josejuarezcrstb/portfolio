@@ -4,8 +4,8 @@ import { baseURL, person } from "@/resources";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  let url = new URL(request.url);
-  let title = url.searchParams.get("title") || "Portfolio";
+  const url = new URL(request.url);
+  const title = url.searchParams.get("title") || "Portfolio";
   const sanitizedTitle = title.length > 100 ? `${title.slice(0, 100)}...` : title;
   const avatarUrl = `${baseURL}${person.avatar}`;
 

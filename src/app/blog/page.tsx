@@ -7,7 +7,7 @@ import styles from "@/components/animations.module.scss";
 export async function generateMetadata() {
   const imageUrl = `/api/og/generate?title=${encodeURIComponent(blog.title)}`;
 
-  return Meta.generate({
+  const metadata = {
     title: blog.title,
     description: blog.description,
     baseURL: baseURL,
@@ -34,7 +34,8 @@ export async function generateMetadata() {
       ],
       siteName: blog.title,
     },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default function Blog() {

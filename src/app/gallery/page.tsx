@@ -6,7 +6,7 @@ import styles from "@/components/animations.module.scss";
 export async function generateMetadata() {
   const imageUrl = `/api/og/generate?title=${encodeURIComponent(gallery.title)}`;
 
-  return Meta.generate({
+  const metadata = {
     title: gallery.title,
     description: gallery.description,
     baseURL: baseURL,
@@ -33,7 +33,8 @@ export async function generateMetadata() {
       ],
       siteName: gallery.title,
     },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default function Gallery() {

@@ -37,13 +37,13 @@ export async function generateMetadata({
   const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
 
   const posts = getPosts(["src", "app", "work", "projects"]);
-  let post = posts.find((post) => post.slug === slugPath);
+  const post = posts.find((post) => post.slug === slugPath);
 
   if (!post) return {};
 
   const imagePath = post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
 
-  return Meta.generate({
+  const metadata = {
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
@@ -70,7 +70,8 @@ export async function generateMetadata({
       ],
       siteName: work.title,
     },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default async function Project({
@@ -81,7 +82,7 @@ export default async function Project({
   const resolvedParams = await params;
   const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
 
-  let post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
+  const post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
 
   if (!post) {
     notFound();

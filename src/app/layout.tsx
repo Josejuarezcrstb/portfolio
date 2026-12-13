@@ -17,7 +17,7 @@ import { Footer, Header, RouteGuard, Providers } from "@/components";
 import { baseURL, effects, fonts, style, dataStyle, home } from "@/resources";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = {
     title: home.title,
     description: home.description,
     baseURL: baseURL,
@@ -44,7 +44,8 @@ export async function generateMetadata() {
       ],
       siteName: home.title,
     },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default async function RootLayout({
