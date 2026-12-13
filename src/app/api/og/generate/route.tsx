@@ -66,6 +66,7 @@ export async function GET(request: Request) {
           }}
         >
           <img
+            alt=""
             src={avatarUrl}
             style={{
               width: "12rem",
