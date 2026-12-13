@@ -3,14 +3,14 @@
   "version": "2.3.0",
   "scripts": {
     "dev": "next dev",
-    "export": "next export",
     "build": "next build",
     "analyze": "cross-env ANALYZE=true next build --webpack",
-    "biome-write": "npx @biomejs/biome format --write .",
-    "format": "npx @biomejs/biome format --write .",
-    "ci": "npm run build && npm run lint",
     "start": "next start",
-    "lint": "eslint . --ext .ts,.tsx"
+    "lint": "eslint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "typecheck": "tsc --noEmit",
+    "ci": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
@@ -19,7 +19,6 @@
     "classnames": "^2.5.1",
     "cookie": "^1.0.2",
     "gray-matter": "^4.0.3",
-    "lint-staged": "^16.1.5",
     "next": "16.4.5",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.2.4",
@@ -37,6 +36,7 @@
     "@types/react-dom": "^19.2.3",
     "cross-env": "^7.0.3",
     "eslint": "^9.25.0",
+    "eslint-config-next": "16.4.5",
     "typescript": "^5.8.3",
     "tzdata": "^1.0.44"
   }
