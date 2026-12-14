@@ -115,3 +115,49 @@ returned HTTP 200 with a PDF download and left home open. Home LCP identified fo
 Some observation callbacks ran late. The small, variable sample supports no statistically
 significant rendering claim. Real-user, mobile performance and deployed-network results
 were not recorded.
+
+## Release 01 preparation through 01C.1
+
+The 01–05C measurements above remain historical baselines. MAINTENANCE 06 added governance,
+this record and the debt register at `ee2c47956b2c1426047a79ddd34af474d660a4b9`.
+
+| Phase | Evidence and outcome |
+|---|---|
+| RELEASE 01A | Read-only review reconciled 12 maintenance commits against the original main baseline. The cumulative diff covered 71 files. No unintended professional content changes were identified. |
+| RELEASE 01B.1 | On 2026-12-13, npm reported four moderate transitive findings across production and development, matching 03B. No high or critical findings were reported. |
+| RELEASE 01B.1.1 | `794858d6eb6bfe62d9a005ca8ce5051b91c99112` updated only the lockfile. Clean installation, tree checks and local CI passed. Rendered article content and structure matched for four blog posts and one project. |
+| RELEASE 01B.2 | `fd6c7964f2ad87643dc1211dc35885029fbea588` aligned the production origin, public access and personal metadata. Local CI passed. After correcting the work listing URL, targeted lint, formatting and the final production build passed with unchanged routes. |
+| RELEASE 01C.1 | The Project Owner accepted the local production preview of `fd6c796` on 2026-12-14. All 16 manual checks passed with zero reported defects or observations, covering desktop and mobile navigation, themes, content, media, interactions, external links, CV access and public access. |
+
+### Security snapshot
+
+The 01B.1.1 remediation advanced @humanfs/node to 0.16.8, ajv to 6.14.0,
+mdast-util-to-hast to 13.2.1 and yaml to 2.8.3. Required development resolutions
+included @humanfs/core 0.19.2 and @humanfs/types 0.15.0. Direct dependencies stayed
+at 13 production and 10 development. The **2026-12-13 post-remediation npm audit
+reported zero vulnerabilities** across both trees. This point-in-time result expires
+as evidence of current risk when advisories or dependency resolutions change.
+
+### Configuration acceptance boundary
+
+Local checks verified ten public content pages without password prompts. The former
+template route reached missing-content handling. Generated Open Graph, Twitter and
+structured-data URLs used `https://josejuarez-portafolio.vercel.app`. The sitemap had
+ten content URLs, robots referenced that sitemap and the RSS feed parsed with four
+article links. Existing canonical-link behavior was preserved. The accepted native image
+warning remained, with zero ESLint errors and no Turbopack tracing warnings.
+
+### RELEASE 01C.2 owner confirmations
+
+The Project Owner confirmed that Vercel is connected to `Josejuarezcrstb/portfolio`,
+uses `main` for production and serves the current public deployment at
+`https://josejuarez-portafolio.vercel.app/`. A previous successful deployment is
+available for rollback. The owner accepted residual historical GPS metadata risk
+and requires preservation of existing Git history. No historical removal is claimed.
+
+Merging into `main` may automatically deploy to production. Merge authorization must
+explicitly include that consequence and the owner must authorize deployment before
+the merge proceeds. Deployment of this candidate and hosted smoke testing remain
+pending. Hosting settings and rollback availability are owner-confirmed. Local checks
+did not establish hosted CI results or exercise rollback. See the
+[register](TECHNICAL_DEBT.md) for the applicable decisions.
