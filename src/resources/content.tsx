@@ -140,17 +140,35 @@ const about: About = {
         role: "Data Content Coordinator",
         achievements: [
           <>
-            Data Transformation & Normalization: Execute parsing, cleansing, and structuring of
-            complex datasets across various software programs to prepare them for consumption and
-            analytics.
+            <strong>Data Transformation & Integration:</strong>{" "}
+            Process, normalize and integrate complex datasets from structured files and relational
+            data sources, preparing consistent information for downstream consumption.
           </>,
           <>
-            Quality Assurance & Stewardship: Conduct rigorous data verification and quality
-            analyses, ensuring adherence to strict business rules and product guidelines.
+            <strong>Data Engineering & Automation:</strong>{" "}
+            Design and implement local ETL workflows using Python, Power Query and JavaScript to
+            streamline data extraction, transformation and validation.
           </>,
           <>
-            Requirements Analysis: Interpret source documents and electronic media in multiple
-            formats, translating business needs into reliable, structured data products.
+            <strong>Data Quality & Governance:</strong>{" "}
+            Develop automated validation mechanisms, consistency checks and rule-based processing
+            workflows to strengthen data integrity and traceability.
+          </>,
+          <>
+            <strong>Data Modeling & Database Integration:</strong>{" "}
+            Develop data processing solutions that connect application interfaces with relational
+            databases, enabling selective extraction, structured transformations and controlled
+            data outputs.
+          </>,
+          <>
+            <strong>Process Optimization & Technical Initiatives:</strong>{" "}
+            Identify opportunities to reduce repetitive manual processing through independently
+            initiated automation tools and integrated data workflows.
+          </>,
+          <>
+            <strong>Engineering Practices:</strong>{" "}
+            Apply version control, regression testing, technical documentation and controlled
+            release practices to individually developed data processing solutions.
           </>,
         ],
       },
