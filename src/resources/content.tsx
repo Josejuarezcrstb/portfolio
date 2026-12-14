@@ -4,7 +4,7 @@ const person: Person = {
   firstName: "Jose Maria",
   lastName: "Juarez",
   name: "Jose Maria Juarez",
-  role: "IT student pivoting to Data Engineering & Scalable Analytics with Azure",
+  role: "Data Engineering · Data Architecture · Data Quality · Process Automation",
   avatar: "/images/avatar-profile.jpg",
   email: "j0s3.juarez@gmail.com",
   location: "America/Monterrey",
@@ -43,8 +43,8 @@ const home: Home = {
   image: "/images/og/home.jpg",
   label: "Home",
   title: `${person.name} | Data Engineering & Analytics Portfolio`,
-  description: `Portfolio highlighting the transition from WFM and fraud prevention into Data Engineering and Azure-based scalable analytics by ${person.name}`,
-  headline: <>Bridging Operational Analytics and Data Engineering</>,
+  description: `Explore how ${person.name} uses data engineering, relational modeling, and automated quality checks to turn raw data into reliable datasets for analysis.`,
+  headline: <>Bridging Data Analytics and Data Engineering</>,
   featured: {
     display: false,
     title: <></>,
@@ -52,13 +52,9 @@ const home: Home = {
   },
   subline: (
     <>
-      I&apos;m Jose Juarez a data professional with over 4 years of experience in data analytics,
-      data quality, and operations management. Transitioning into Data Engineering with hands-on
-      expertise in Python-driven ETL processes, SQL, and Cloud environments (Azure SQL). Proven
-      ability to bridge the gap between operational workflows and scalable architectures by
-      assembling, cleansing, and validating complex datasets. Bilingual (Native Spanish,
-      Professional English) and highly capable of structuring relational databases to ensure high
-      data quality and empower strategic business decisions.
+      I&apos;m Jose Juarez. My background in operational analytics, data quality, and information
+      management shapes how I build data pipelines. I automate repetitive tasks and check data
+      quality along the way so analysts can trust the numbers behind their decisions.
     </>
   ),
   primaryCTA: {
@@ -70,34 +66,29 @@ const home: Home = {
     title: "My Approach to Work",
     cards: [
       {
-        title: "System-Level Accountability",
+        title: "Traceable Decisions",
         description: (
           <>
-            I understand that a company is an interconnected ecosystem. With over 4 years in
-            operational environments, I know that my deliverables directly impact other teams. I
-            take full ownership of my pipelines and data quality, ensuring seamless operations
-            across departments.
+            I document how data changes from source to report so that others can trace a result
+            back to the records and rules behind it.
           </>
         ),
       },
       {
-        title: "Autonomous & Collaborative",
+        title: "Collaboration",
         description: (
           <>
-            Whether navigating complex technical challenges independently or communicating
-            cross-functionally in English and Spanish, I adapt quickly. I bring structured
-            analytical thinking to autonomous tasks while remaining a highly communicative and
-            supportive team player.
+            I work independently and collaborate in English and Spanish to clarify requirements
+            and explain how data quality affects analysis.
           </>
         ),
       },
       {
-        title: "Relentless Learner",
+        title: "Continuous Improvement",
         description: (
           <>
-            The data landscape evolves rapidly, and I thrive on that momentum. I am deeply
-            enthusiastic about tackling new challenges, continuously mastering modern architectures,
-            and finding innovative ways to optimize existing processes.
+            When a manual check keeps coming up, I look for a rule I can automate and test as
+            the data changes.
           </>
         ),
       },
@@ -109,7 +100,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, an IT student transitioning from workforce analytics and fraud prevention into Machine Learning and Azure MLOps`,
+  description: `Learn how ${person.name} builds on experience in operational analytics and data quality to develop data engineering and architecture skills.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -126,14 +117,16 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        As a Data Professional pivoting to Data Engineering & Scalable Analytics with Azure, I bring
-        over 4 years of hands-on experience in data stewardship, validation, and analytics. My
-        background in workforce management taught me the critical importance of data accuracy.
-        Today, I apply that structured analytical thinking to Data Engineering—using Python, SQL,
-        and Azure to build reliable data ingestion workflows, cleanse complex datasets, and
-        structure relational databases for advanced analytics. Fluent in English and Spanish, I
-        thrive in environments that require complex problem-solving, high-quality data governance,
-        and cross-functional communication.
+        I build local tools that connect data processing applications to relational databases.
+        Through these interfaces, I can select relevant records from files and databases, apply
+        consistent transformations, and review validation results before preparing datasets for
+        analysis.
+        <br />
+        <br />
+        As I expand my skills in data engineering and architecture, I’m exploring how to keep
+        pipelines reliable and easy to maintain as data volumes grow. I’m especially interested
+        in how layered architectures preserve raw inputs while making trusted data available for
+        reporting.
       </>
     ),
   },
@@ -223,34 +216,76 @@ const about: About = {
     title: "Technical skills",
     skills: [
       {
-        title: "Languages",
-        description: <>Python (Pandas, scripting), SQL.</>,
-        tags: [{ name: "Python (Pandas)" }, { name: "SQL" }],
-      },
-      {
-        title: "Cloud & Databases",
+        title: "Data Architecture",
         description: (
-          <>Azure SQL Database, relational data modeling, and database design best practices.</>
+          <>
+            I’m studying how a data lake stores multiple formats across the data lifecycle and
+            how Medallion Architecture organizes raw (Bronze), refined (Silver), and curated,
+            business-ready (Gold) datasets for analysis.
+          </>
         ),
-        tags: [{ name: "Azure SQL Database" }, { name: "Relational Data Modeling" }],
+        tags: [{ name: "Data Lakes" }, { name: "Medallion Architecture" }],
       },
       {
-        title: "Processes",
-        description: <>ETL / ELT concepts, Data Quality, Data Cleansing.</>,
+        title: "Data Engineering & ETL",
+        description: (
+          <>
+            I use Python, Pandas, and Power Query to extract selected records from structured
+            files and relational sources, automate transformations, and load integrated datasets.
+          </>
+        ),
+        tags: [{ name: "Python" }, { name: "Pandas" }, { name: "Power Query" }],
+      },
+      {
+        title: "Data Quality & Governance",
+        description: (
+          <>
+            I clean and normalize data, flag duplicates, and automate consistency and integrity
+            checks. I’m also studying how master data management consolidates records into a
+            single trusted view of an entity, known as a Golden Record.
+          </>
+        ),
+        tags: [{ name: "Rule-based validation" }, { name: "Data traceability" }],
+      },
+      {
+        title: "Data Modeling & Storage",
+        description: (
+          <>
+            I design relational models, query data with SQL, and define table relationships
+            in Power Pivot to support analysis across datasets.
+          </>
+        ),
         tags: [
-          { name: "ETL / ELT Concepts" },
-          { name: "Data Quality" },
-          { name: "Data Cleansing" },
+          { name: "SQL" },
+          { name: "Microsoft Access" },
+          { name: "Azure SQL Database" },
+          { name: "Power Pivot" },
         ],
       },
       {
-        title: "Tools & Environment",
-        description: <>Git, Docker, Advanced Excel, Power BI.</>,
+        title: "Analytics & Business Intelligence",
+        description: (
+          <>
+            I draw on my operational analytics experience to build reports, identify trends,
+            and prepare forecasts that inform planning decisions.
+          </>
+        ),
+        tags: [{ name: "Microsoft Excel" }, { name: "Power BI" }, { name: "Power Pivot" }],
+      },
+      {
+        title: "Software Engineering & Automation",
+        description: (
+          <>
+            In independent development, I use version control, regression tests, and technical
+            documentation to manage changes and control software distribution. I review and
+            test AI-assisted code before using it.
+          </>
+        ),
         tags: [
+          { name: "JavaScript" },
+          { name: "PowerShell" },
           { name: "Git" },
-          { name: "Docker" },
-          { name: "Excel Advanced" },
-          { name: "Power BI" },
+          { name: "GitHub" },
         ],
       },
     ],
@@ -262,14 +297,14 @@ const blog: Blog = {
   label: "Blog",
   title: "Dev Blog – ML & MLOps Journey",
   description:
-    "Documenting my path from workforce analytics and fraud prevention into Machine Learning Engineer with Azure and MLOps.",
+    "Notes on machine learning and MLOps from my perspective as a data professional with a background in operational analytics.",
 };
 
 const work: Work = {
   path: "/work",
   label: "Work",
   title: `Projects – ${person.name}`,
-  description: `Machine Learning, MLOps, and data operations projects on Azure, backed by ${person.name}'s workforce and fraud analytics background`,
+  description: `${person.name}’s projects in machine learning, MLOps, and data operations on Azure.`,
 };
 
 const gallery: Gallery = {
