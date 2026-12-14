@@ -157,7 +157,42 @@ and requires preservation of existing Git history. No historical removal is clai
 
 Merging into `main` may automatically deploy to production. Merge authorization must
 explicitly include that consequence and the owner must authorize deployment before
-the merge proceeds. Deployment of this candidate and hosted smoke testing remain
+the merge proceeds. At 01C.2, deployment and hosted smoke testing were still
 pending. Hosting settings and rollback availability are owner-confirmed. Local checks
 did not establish hosted CI results or exercise rollback. See the
 [register](TECHNICAL_DEBT.md) for the applicable decisions.
+
+## RELEASE 01D — Production closure
+
+**RELEASE 01 is technically complete and accepted by the Project Owner.**
+
+### RELEASE 01C.3A — Integrated pull request
+
+[PR #1](https://github.com/Josejuarezcrstb/portfolio/pull/1) proposed merging
+`maintenance/code-optimization` at `2638d77b3c28daaf927ab2a806181ff39415d27a`
+into `main` at `3e625af7470be832657d6fa13fbd40a01d52ab3c`. Both hosted checks
+passed (Vercel and Vercel Preview Comments).
+
+### RELEASE 01C.3B — Merge and deployment
+
+The Project Owner explicitly authorized the merge and automatic production deployment.
+Merge commit `e539e17beeebd6aaee2d7ed90b28eb693b0e84f0` preserved all 15 individual
+commits. Its tree matched the approved candidate. Vercel successfully deployed this
+merge as [7TYjCNWk3YLLcgMezcAHAMuw2A2u](https://vercel.com/josejuarezcrstbs-projects/portfolio/7TYjCNWk3YLLcgMezcAHAMuw2A2u)
+to [production](https://josejuarez-portafolio.vercel.app/).
+
+The [previous successful deployment](https://portfolio-qwztinuc7-josejuarezcrstbs-projects.vercel.app)
+corresponds to the pre-merge `main` commit. It was available for recovery.
+No rollback was performed.
+
+### RELEASE 01C.3C — Hosted acceptance
+
+Anonymous HTTPS smoke tests passed for Home, About, Work, Blog, Gallery and one
+project and article each. Profile and project images, the CV PDF, metadata, generated
+social image, sitemap, robots and RSS checks passed.
+
+Following 16/16 local preview checks, the Project Owner passed 6/6 hosted checks
+covering desktop navigation, mobile navigation and responsive layout, buttons, links
+and CV download, light/dark switching, theme persistence after refresh and absence
+of unexpected application errors in the DevTools Console. The owner reported no
+observations or production regressions.
