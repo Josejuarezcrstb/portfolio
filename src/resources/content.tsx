@@ -266,7 +266,7 @@ const blog: Blog = {
 };
 
 const work: Work = {
-  path: "/work/projects",
+  path: "/work",
   label: "Work",
   title: `Projects – ${person.name}`,
   description: `Machine Learning, MLOps, and data operations projects on Azure, backed by ${person.name}'s workforce and fraud analytics background`,

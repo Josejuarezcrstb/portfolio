@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <Column className={styles.fadeInUp} maxWidth="m" gap="xl" paddingY="12" horizontal="center">
       <Schema
-        as="webPage"
+        as="website"
         baseURL={baseURL}
         path={home.path}
         title={home.title}

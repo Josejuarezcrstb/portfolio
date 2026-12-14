@@ -10,11 +10,13 @@ export async function GET() {
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
+  const channelTitle = blog.title.replaceAll("&", "&amp;");
+
   // Generate RSS XML
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${blog.title}</title>
+    <title>${channelTitle}</title>
     <link>${baseURL}/blog</link>
     <description>${blog.description}</description>
     <language>en</language>
@@ -24,7 +26,7 @@ export async function GET() {
     <webMaster>${person.email || "noreply@example.com"} (${person.name})</webMaster>
     <image>
       <url>${baseURL}${person.avatar || "/images/avatar-profile.jpg"}</url>
-      <title>${blog.title}</title>
+      <title>${channelTitle}</title>
       <link>${baseURL}/blog</link>
     </image>
     ${sortedPosts
