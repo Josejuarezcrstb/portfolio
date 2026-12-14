@@ -4,47 +4,20 @@ import "@/resources/custom.css";
 
 import classNames from "classnames";
 
-import {
-  Column,
-  Flex,
-  Meta,
-  opacity,
-  RevealFx,
-  SpacingToken,
-} from "@once-ui-system/core";
+import { Column, Flex, Meta, Opacity, RevealFx, SpacingToken } from "@once-ui-system/core";
 import BackgroundLoader from "@/components/BackgroundLoader";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
 import { baseURL, effects, fonts, style, dataStyle, home } from "@/resources";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = {
     title: home.title,
     description: home.description,
     baseURL: baseURL,
     path: home.path,
     image: home.image,
-    twitter: {
-      card: "summary_large_image",
-      title: home.title,
-      description: home.description,
-      images: [home.image],
-    },
-    openGraph: {
-      title: home.title,
-      description: home.description,
-      url: `${baseURL}${home.path}`,
-      type: "website",
-      images: [
-        {
-          url: `${baseURL}${home.image}`,
-          width: 1200,
-          height: 630,
-          alt: `${home.title} preview`,
-        },
-      ],
-      siteName: home.title,
-    },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default async function RootLayout({
@@ -142,7 +115,7 @@ export default async function RootLayout({
                 }}
                 gradient={{
                   display: effects.gradient.display,
-                  opacity: effects.gradient.opacity as opacity,
+                  opacity: effects.gradient.opacity as Opacity,
                   x: effects.gradient.x,
                   y: effects.gradient.y,
                   width: effects.gradient.width,
@@ -153,20 +126,20 @@ export default async function RootLayout({
                 }}
                 dots={{
                   display: effects.dots.display,
-                  opacity: effects.dots.opacity as opacity,
+                  opacity: effects.dots.opacity as Opacity,
                   size: effects.dots.size as SpacingToken,
                   color: effects.dots.color,
                 }}
                 grid={{
                   display: effects.grid.display,
-                  opacity: effects.grid.opacity as opacity,
+                  opacity: effects.grid.opacity as Opacity,
                   color: effects.grid.color,
                   width: effects.grid.width,
                   height: effects.grid.height,
                 }}
                 lines={{
                   display: effects.lines.display,
-                  opacity: effects.lines.opacity as opacity,
+                  opacity: effects.lines.opacity as Opacity,
                   size: effects.lines.size as SpacingToken,
                   thickness: effects.lines.thickness,
                   angle: effects.lines.angle,

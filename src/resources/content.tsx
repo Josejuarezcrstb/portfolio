@@ -52,7 +52,13 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Jose Juarez a data professional with over 4 years of experience in data analytics, data quality, and operations management. Transitioning into Data Engineering with hands-on expertise in Python-driven ETL processes, SQL, and Cloud environments (Azure SQL). Proven ability to bridge the gap between operational workflows and scalable architectures by assembling, cleansing, and validating complex datasets. Bilingual (Native Spanish, Professional English) and highly capable of structuring relational databases to ensure high data quality and empower strategic business decisions.
+      I&apos;m Jose Juarez a data professional with over 4 years of experience in data analytics,
+      data quality, and operations management. Transitioning into Data Engineering with hands-on
+      expertise in Python-driven ETL processes, SQL, and Cloud environments (Azure SQL). Proven
+      ability to bridge the gap between operational workflows and scalable architectures by
+      assembling, cleansing, and validating complex datasets. Bilingual (Native Spanish,
+      Professional English) and highly capable of structuring relational databases to ensure high
+      data quality and empower strategic business decisions.
     </>
   ),
   primaryCTA: {
@@ -67,7 +73,10 @@ const home: Home = {
         title: "System-Level Accountability",
         description: (
           <>
-            I understand that a company is an interconnected ecosystem. With over 4 years in operational environments, I know that my deliverables directly impact other teams. I take full ownership of my pipelines and data quality, ensuring seamless operations across departments.
+            I understand that a company is an interconnected ecosystem. With over 4 years in
+            operational environments, I know that my deliverables directly impact other teams. I
+            take full ownership of my pipelines and data quality, ensuring seamless operations
+            across departments.
           </>
         ),
       },
@@ -75,7 +84,10 @@ const home: Home = {
         title: "Autonomous & Collaborative",
         description: (
           <>
-            Whether navigating complex technical challenges independently or communicating cross-functionally in English and Spanish, I adapt quickly. I bring structured analytical thinking to autonomous tasks while remaining a highly communicative and supportive team player.
+            Whether navigating complex technical challenges independently or communicating
+            cross-functionally in English and Spanish, I adapt quickly. I bring structured
+            analytical thinking to autonomous tasks while remaining a highly communicative and
+            supportive team player.
           </>
         ),
       },
@@ -83,7 +95,9 @@ const home: Home = {
         title: "Relentless Learner",
         description: (
           <>
-            The data landscape evolves rapidly, and I thrive on that momentum. I am deeply enthusiastic about tackling new challenges, continuously mastering modern architectures, and finding innovative ways to optimize existing processes.
+            The data landscape evolves rapidly, and I thrive on that momentum. I am deeply
+            enthusiastic about tackling new challenges, continuously mastering modern architectures,
+            and finding innovative ways to optimize existing processes.
           </>
         ),
       },
@@ -112,7 +126,14 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        As a Data Professional pivoting to Data Engineering & Scalable Analytics with Azure, I bring over 4 years of hands-on experience in data stewardship, validation, and analytics. My background in workforce management taught me the critical importance of data accuracy. Today, I apply that structured analytical thinking to Data Engineering—using Python, SQL, and Azure to build reliable data ingestion workflows, cleanse complex datasets, and structure relational databases for advanced analytics. Fluent in English and Spanish, I thrive in environments that require complex problem-solving, high-quality data governance, and cross-functional communication.
+        As a Data Professional pivoting to Data Engineering & Scalable Analytics with Azure, I bring
+        over 4 years of hands-on experience in data stewardship, validation, and analytics. My
+        background in workforce management taught me the critical importance of data accuracy.
+        Today, I apply that structured analytical thinking to Data Engineering—using Python, SQL,
+        and Azure to build reliable data ingestion workflows, cleanse complex datasets, and
+        structure relational databases for advanced analytics. Fluent in English and Spanish, I
+        thrive in environments that require complex problem-solving, high-quality data governance,
+        and cross-functional communication.
       </>
     ),
   },
@@ -126,13 +147,17 @@ const about: About = {
         role: "Data Content Coordinator",
         achievements: [
           <>
-            Data Transformation & Normalization: Execute parsing, cleansing, and structuring of complex datasets across various software programs to prepare them for consumption and analytics.
+            Data Transformation & Normalization: Execute parsing, cleansing, and structuring of
+            complex datasets across various software programs to prepare them for consumption and
+            analytics.
           </>,
           <>
-            Quality Assurance & Stewardship: Conduct rigorous data verification and quality analyses, ensuring adherence to strict business rules and product guidelines.
+            Quality Assurance & Stewardship: Conduct rigorous data verification and quality
+            analyses, ensuring adherence to strict business rules and product guidelines.
           </>,
           <>
-            Requirements Analysis: Interpret source documents and electronic media in multiple formats, translating business needs into reliable, structured data products.
+            Requirements Analysis: Interpret source documents and electronic media in multiple
+            formats, translating business needs into reliable, structured data products.
           </>,
         ],
       },
@@ -142,13 +167,16 @@ const about: About = {
         role: "Workforce Management Analyst",
         achievements: [
           <>
-            Data Stewardship & Quality: Executed data stewardship across operational datasets, ensuring cleansing and accuracy to provide highly reliable data for senior management.
+            Data Stewardship & Quality: Executed data stewardship across operational datasets,
+            ensuring cleansing and accuracy to provide highly reliable data for senior management.
           </>,
           <>
-            Data Gathering & Transformation: Assembled, reviewed, and validated large datasets to identify traffic patterns and trends, directly supporting resource forecasting.
+            Data Gathering & Transformation: Assembled, reviewed, and validated large datasets to
+            identify traffic patterns and trends, directly supporting resource forecasting.
           </>,
           <>
-            Analytics & Reporting: Analyzed complex operational data to optimize processes, ensuring data accuracy met functional business requirements.
+            Analytics & Reporting: Analyzed complex operational data to optimize processes, ensuring
+            data accuracy met functional business requirements.
           </>,
         ],
       },
@@ -158,13 +186,18 @@ const about: About = {
         role: "Information & Forecasting Analyst",
         achievements: [
           <>
-            Data Cleaning & Automation: Executed data cleaning tasks to ensure data quality and leveraged the Office 365 suite, specifically Power Automate, to streamline forecasting workflows and operational reporting.
+            Data Cleaning & Automation: Executed data cleaning tasks to ensure data quality and
+            leveraged the Office 365 suite, specifically Power Automate, to streamline forecasting
+            workflows and operational reporting.
           </>,
           <>
-            DataViz & Modeling: Designed and maintained data dashboards to communicate key operational metrics, enabling strategic data-driven decisions across the floor.
+            DataViz & Modeling: Designed and maintained data dashboards to communicate key
+            operational metrics, enabling strategic data-driven decisions across the floor.
           </>,
           <>
-            Data Requirements & Analysis: Collected and analyzed relevant operational data, distinguishing between workflow inefficiencies, technical challenges, and external factors.
+            Data Requirements & Analysis: Collected and analyzed relevant operational data,
+            distinguishing between workflow inefficiencies, technical challenges, and external
+            factors.
           </>,
         ],
       },
@@ -178,7 +211,8 @@ const about: About = {
         name: "Universidad Autónoma de Nuevo León (UANL)",
         description: (
           <>
-            Bachelor of Information Technology (Licenciatura en TI). Expected graduation: Dec 2026. Coursework: Data Structures, Database Management, Probability & Statistics.
+            Bachelor of Information Technology (Licenciatura en TI). Expected graduation: Dec 2026.
+            Coursework: Data Structures, Database Management, Probability & Statistics.
           </>
         ),
       },
@@ -191,18 +225,14 @@ const about: About = {
       {
         title: "Languages",
         description: <>Python (Pandas, scripting), SQL.</>,
-        tags: [
-          { name: "Python (Pandas)" },
-          { name: "SQL" },
-        ],
+        tags: [{ name: "Python (Pandas)" }, { name: "SQL" }],
       },
       {
         title: "Cloud & Databases",
-        description: <>Azure SQL Database, relational data modeling, and database design best practices.</>,
-        tags: [
-          { name: "Azure SQL Database" },
-          { name: "Relational Data Modeling" },
-        ],
+        description: (
+          <>Azure SQL Database, relational data modeling, and database design best practices.</>
+        ),
+        tags: [{ name: "Azure SQL Database" }, { name: "Relational Data Modeling" }],
       },
       {
         title: "Processes",
@@ -231,11 +261,12 @@ const blog: Blog = {
   path: "/blog",
   label: "Blog",
   title: "Dev Blog – ML & MLOps Journey",
-  description: "Documenting my path from workforce analytics and fraud prevention into Machine Learning Engineer with Azure and MLOps.",
+  description:
+    "Documenting my path from workforce analytics and fraud prevention into Machine Learning Engineer with Azure and MLOps.",
 };
 
 const work: Work = {
-  path: "/work/projects",
+  path: "/work",
   label: "Work",
   title: `Projects – ${person.name}`,
   description: `Machine Learning, MLOps, and data operations projects on Azure, backed by ${person.name}'s workforce and fraud analytics background`,

@@ -1,3 +1,4 @@
+import type { LinkProps } from "next/link";
 import {
   Heading,
   Text,
@@ -33,7 +34,7 @@ export default function Home() {
   return (
     <Column className={styles.fadeInUp} maxWidth="m" gap="xl" paddingY="12" horizontal="center">
       <Schema
-        as="webPage"
+        as="website"
         baseURL={baseURL}
         path={home.path}
         title={home.title}
@@ -74,7 +75,12 @@ export default function Home() {
             </Heading>
           </RevealFx>
           <RevealFx translateY="8" delay={0.2} fillWidth horizontal="start" paddingBottom="32">
-            <Text className={homeHeroStyles.heroSubline} wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
+            <Text
+              className={homeHeroStyles.heroSubline}
+              wrap="balance"
+              onBackground="neutral-weak"
+              variant="heading-default-xl"
+            >
               {home.subline}
             </Text>
           </RevealFx>
@@ -85,6 +91,7 @@ export default function Home() {
                   id="primary-cta"
                   data-border="rounded"
                   href={home.primaryCTA.href}
+                  {...({ prefetch: false } satisfies Pick<LinkProps<"/cv.pdf">, "prefetch">)}
                   variant="primary"
                   size="m"
                   weight="strong"

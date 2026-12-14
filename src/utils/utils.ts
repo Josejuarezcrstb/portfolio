@@ -50,8 +50,19 @@ function getMDXData(dir: string): MdxPost[] {
   });
 }
 
+function resolvePostsDir(customPath: string[]): string {
+  switch (customPath.join("/")) {
+    case "src/app/blog/posts":
+      return path.join(process.cwd(), "src", "app", "blog", "posts");
+    case "src/app/work/projects":
+      return path.join(process.cwd(), "src", "app", "work", "projects");
+    default:
+      notFound();
+  }
+}
+
 export function getPostBySlug(slug: string, customPath = ["", "", "", ""]): MdxPost | null {
-  const postsDir = path.join(process.cwd(), ...customPath);
+  const postsDir = resolvePostsDir(customPath);
   const filePath = path.join(postsDir, `${slug}.mdx`);
 
   if (!fs.existsSync(filePath)) {
@@ -63,6 +74,6 @@ export function getPostBySlug(slug: string, customPath = ["", "", "", ""]): MdxP
 }
 
 export function getPosts(customPath = ["", "", "", ""]): MdxPost[] {
-  const postsDir = path.join(process.cwd(), ...customPath);
+  const postsDir = resolvePostsDir(customPath);
   return getCachedPosts(postsDir, () => getMDXData(postsDir));
 }

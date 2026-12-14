@@ -5,17 +5,14 @@ import {
   Meta,
   Schema,
   AvatarGroup,
-  Button,
   Column,
-  Flex,
   Heading,
   Text,
   SmartLink,
   Row,
-  Avatar,
   Line,
 } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
+import { baseURL, about, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
@@ -34,43 +31,26 @@ export async function generateMetadata({
   params: Promise<{ slug: string | string[] }>;
 }): Promise<Metadata> {
   const resolvedParams = await params;
-  const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
+  const slugPath = Array.isArray(resolvedParams.slug)
+    ? resolvedParams.slug.join("/")
+    : resolvedParams.slug || "";
 
   const posts = getPosts(["src", "app", "work", "projects"]);
-  let post = posts.find((post) => post.slug === slugPath);
+  const post = posts.find((post) => post.slug === slugPath);
 
   if (!post) return {};
 
-  const imagePath = post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
+  const imagePath =
+    post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
 
-  return Meta.generate({
+  const metadata = {
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
     image: imagePath,
     path: `/work/projects/${post.slug}`,
-    twitter: {
-      card: "summary_large_image",
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      images: [imagePath],
-    },
-    openGraph: {
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      url: `${baseURL}/work/projects/${post.slug}`,
-      type: "article",
-      images: [
-        {
-          url: `${baseURL}${imagePath}`,
-          width: 1200,
-          height: 630,
-          alt: `${post.metadata.title} preview`,
-        },
-      ],
-      siteName: work.title,
-    },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default async function Project({
@@ -79,9 +59,11 @@ export default async function Project({
   params: Promise<{ slug: string | string[] }>;
 }) {
   const resolvedParams = await params;
-  const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
+  const slugPath = Array.isArray(resolvedParams.slug)
+    ? resolvedParams.slug.join("/")
+    : resolvedParams.slug || "";
 
-  let post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
+  const post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
 
   if (!post) {
     notFound();
@@ -95,7 +77,7 @@ export default async function Project({
   return (
     <Column as="section" maxWidth="m" horizontal="center" gap="l">
       <Schema
-        as="blogPosting"
+        as="techArticle"
         baseURL={baseURL}
         path={`/work/projects/${post.slug}`}
         title={post.metadata.title}

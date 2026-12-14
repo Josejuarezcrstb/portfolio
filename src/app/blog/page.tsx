@@ -1,47 +1,27 @@
 import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
 import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
-import { baseURL, blog, person, newsletter } from "@/resources";
+import { about, baseURL, blog, person } from "@/resources";
 import styles from "@/components/animations.module.scss";
 
 export async function generateMetadata() {
   const imageUrl = `/api/og/generate?title=${encodeURIComponent(blog.title)}`;
 
-  return Meta.generate({
+  const metadata = {
     title: blog.title,
     description: blog.description,
     baseURL: baseURL,
     image: imageUrl,
     path: blog.path,
-    twitter: {
-      card: "summary_large_image",
-      title: blog.title,
-      description: blog.description,
-      images: [imageUrl],
-    },
-    openGraph: {
-      title: blog.title,
-      description: blog.description,
-      url: `${baseURL}${blog.path}`,
-      type: "website",
-      images: [
-        {
-          url: `${baseURL}${imageUrl}`,
-          width: 1200,
-          height: 630,
-          alt: `${blog.title} preview`,
-        },
-      ],
-      siteName: blog.title,
-    },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default function Blog() {
   return (
     <Column className={styles.fadeInUp} maxWidth="m" paddingTop="24">
       <Schema
-        as="blogPosting"
+        as="webPage"
         baseURL={baseURL}
         title={blog.title}
         description={blog.description}
@@ -49,7 +29,7 @@ export default function Blog() {
         image={`/api/og/generate?title=${encodeURIComponent(blog.title)}`}
         author={{
           name: person.name,
-          url: `${baseURL}/blog`,
+          url: `${baseURL}${about.path}`,
           image: `${baseURL}${person.avatar}`,
         }}
       />

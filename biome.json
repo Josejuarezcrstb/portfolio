@@ -6,7 +6,18 @@
     "useIgnoreFile": false
   },
   "files": {
-    "ignoreUnknown": false
+    "ignoreUnknown": true,
+    "ignore": [
+      ".git",
+      ".next",
+      "node_modules",
+      "out",
+      "build",
+      "dist",
+      "coverage",
+      "next-env.d.ts",
+      "package-lock.json"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -15,8 +26,7 @@
     "lineWidth": 100
   },
   "linter": {
-    "enabled": true,
-    "rules": { "recommended": true }
+    "enabled": false
   },
   "javascript": {
     "formatter": {

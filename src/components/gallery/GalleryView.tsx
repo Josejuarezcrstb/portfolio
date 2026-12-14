@@ -8,7 +8,15 @@ export default function GalleryView() {
   return (
     <MasonryGrid columns={2} s={{ columns: 1 }}>
       {gallery.images.map((image, index) => (
-        <div key={index} style={{ width: "100%", position: "relative", overflow: "hidden", borderRadius: "0.75rem" }}>
+        <div
+          key={index}
+          style={{
+            width: "100%",
+            position: "relative",
+            overflow: "hidden",
+            borderRadius: "0.75rem",
+          }}
+        >
           <OptimizedImage
             src={image.src}
             alt={image.alt}

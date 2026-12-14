@@ -7,7 +7,6 @@ import {
   Column,
   Heading,
   HeadingNav,
-  Icon,
   Row,
   Text,
   SmartLink,
@@ -39,58 +38,38 @@ export async function generateMetadata({
   params: Promise<{ slug: string | string[] }>;
 }): Promise<Metadata> {
   const resolvedParams = await params;
-  const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
+  const slugPath = Array.isArray(resolvedParams.slug)
+    ? resolvedParams.slug.join("/")
+    : resolvedParams.slug || "";
 
   const post = getPostBySlug(slugPath, ["src", "app", "blog", "posts"]);
 
   if (!post) return {};
 
-  const imagePath = post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
+  const imagePath =
+    post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`;
 
-  return Meta.generate({
+  const metadata = {
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
     image: imagePath,
     path: `${blog.path}/${post.slug}`,
-    twitter: {
-      card: "summary_large_image",
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      images: [imagePath],
-    },
-    openGraph: {
-      title: post.metadata.title,
-      description: post.metadata.summary,
-      url: `${baseURL}${blog.path}/${post.slug}`,
-      type: "article",
-      images: [
-        {
-          url: `${baseURL}${imagePath}`,
-          width: 1200,
-          height: 630,
-          alt: `${post.metadata.title} preview`,
-        },
-      ],
-      siteName: blog.title,
-    },
-  } as any);
+  };
+  return Meta.generate(metadata);
 }
 
 export default async function Blog({ params }: { params: Promise<{ slug: string | string[] }> }) {
   const resolvedParams = await params;
-  const slugPath = Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join("/") : resolvedParams.slug || "";
+  const slugPath = Array.isArray(resolvedParams.slug)
+    ? resolvedParams.slug.join("/")
+    : resolvedParams.slug || "";
 
   const post = getPostBySlug(slugPath, ["src", "app", "blog", "posts"]);
 
   if (!post) {
     notFound();
   }
-
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
 
   return (
     <Row fillWidth>
@@ -124,11 +103,11 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             </Text>
             <Heading variant="display-strong-m">{post.metadata.title}</Heading>
             {post.metadata.subtitle && (
-              <Text 
-                variant="body-default-l" 
-                onBackground="neutral-weak" 
+              <Text
+                variant="body-default-l"
+                onBackground="neutral-weak"
                 align="center"
-                style={{ fontStyle: 'italic' }}
+                style={{ fontStyle: "italic" }}
               >
                 {post.metadata.subtitle}
               </Text>
@@ -157,11 +136,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           <Column as="article" maxWidth="s">
             <CustomMDX source={post.content} />
           </Column>
-          
-          <ShareSection 
-            title={post.metadata.title} 
-            url={`${baseURL}${blog.path}/${post.slug}`} 
-          />
+
+          <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
 
           <Column fillWidth gap="40" horizontal="center" marginTop="40">
             <Line maxWidth="40" />
